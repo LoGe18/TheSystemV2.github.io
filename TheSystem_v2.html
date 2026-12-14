@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SYSTEM — نظام تطوير الذات</title>
+<style>
+:root{
+  --bg:#050a14;
+  --bg2:#081226;
+  --neon:#00d2ff;
+  --neon-soft:rgba(0,210,255,.35);
+  --neon-faint:rgba(0,210,255,.12);
+  --glass:rgba(10,24,48,.55);
+  --text:#d8ecff;
+  --muted:#7f9bb8;
+  --danger:#ff3b5c;
+  --success:#2dff9a;
+  --warn:#ffb020;
+  --purple:#a78bfa;
+  --gold:#ffd24a;
+  --rank-color:#9aa4b2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(0,210,255,.14),transparent 60%),
+    radial-gradient(700px 500px at 0% 110%,rgba(110,60,255,.12),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,210,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,210,255,.045) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);
+}
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+
+/* ---------- Glass panels ---------- */
+.panel{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--neon);
+  border-radius:14px;
+  box-shadow:0 0 14px var(--neon-soft),inset 0 0 22px rgba(0,210,255,.07);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:18px;
+}
+.panel::before,.panel::after{
+  content:"";position:absolute;width:16px;height:16px;border:2px solid var(--neon);
+  pointer-events:none;filter:drop-shadow(0 0 4px var(--neon));
+}
+.panel::before{top:-3px;right:-3px;border-left:none;border-bottom:none;border-top-right-radius:6px}
+.panel::after{bottom:-3px;left:-3px;border-right:none;border-top:none;border-bottom-left-radius:6px}
+.panel-title{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;
+  font-size:1.05rem;font-weight:700;color:var(--neon);
+  text-shadow:0 0 8px var(--neon-soft);
+}
+.panel-title .en{font-family:Consolas,"Courier New",monospace;letter-spacing:2px;font-size:.78rem;color:var(--muted);text-shadow:none}
+.panel-title .spacer{flex:1}
+.panel.gold-panel{border-color:var(--gold);box-shadow:0 0 14px rgba(255,210,74,.3),inset 0 0 22px rgba(255,210,74,.06)}
+.panel.gold-panel::before,.panel.gold-panel::after{border-color:var(--gold);filter:drop-shadow(0 0 4px var(--gold))}
+.panel.gold-panel .panel-title{color:var(--gold);text-shadow:0 0 8px rgba(255,210,74,.4)}
+.panel.purple-panel{border-color:var(--purple);box-shadow:0 0 14px rgba(167,139,250,.35),inset 0 0 22px rgba(167,139,250,.07)}
+.panel.purple-panel::before,.panel.purple-panel::after{border-color:var(--purple);filter:drop-shadow(0 0 4px var(--purple))}
+.panel.purple-panel .panel-title{color:var(--purple);text-shadow:0 0 8px rgba(167,139,250,.45)}
+
+/* ---------- Header ---------- */
+.system-tag{
+  text-align:center;font-family:Consolas,"Courier New",monospace;letter-spacing:6px;
+  color:var(--neon);font-size:.8rem;margin-bottom:10px;opacity:.85;
+  text-shadow:0 0 10px var(--neon);
+}
+.header{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:18px}
+.rank-badge{
+  width:104px;height:104px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--rank-color);color:var(--rank-color);
+  box-shadow:0 0 22px var(--rank-color),inset 0 0 22px rgba(0,0,0,.6);
+  background:radial-gradient(circle,rgba(255,255,255,.05),rgba(0,0,0,.4));
+  font-family:Consolas,"Courier New",monospace;
+  animation:pulseRank 3s ease-in-out infinite;
+  transition:all .4s;
+}
+.rank-badge .letter{font-size:2.6rem;font-weight:900;line-height:1;text-shadow:0 0 14px var(--rank-color)}
+.rank-badge .word{font-size:.62rem;letter-spacing:3px;opacity:.85}
+@keyframes pulseRank{0%,100%{box-shadow:0 0 16px var(--rank-color),inset 0 0 22px rgba(0,0,0,.6)}50%{box-shadow:0 0 34px var(--rank-color),inset 0 0 22px rgba(0,0,0,.6)}}
+.hdr-main{min-width:0}
+.name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.name-label{font-size:.75rem;color:var(--muted);font-family:Consolas,monospace;letter-spacing:2px}
+#playerName{
+  background:transparent;border:none;border-bottom:1px dashed var(--neon-soft);
+  color:#fff;font-size:1.5rem;font-weight:800;padding:2px 4px;min-width:0;width:min(260px,100%);
+  font-family:inherit;outline:none;text-shadow:0 0 10px var(--neon-soft);
+}
+#playerName:focus{border-bottom:1px solid var(--neon);box-shadow:0 6px 12px -8px var(--neon)}
+.level-chip{
+  margin-inline-start:auto;font-family:Consolas,monospace;
+  border:1px solid var(--neon);border-radius:8px;padding:2px 12px;color:var(--neon);
+  background:var(--neon-faint);font-weight:800;letter-spacing:2px;
+}
+.level-chip b{font-size:1.35rem;color:#fff;margin-inline-start:6px;text-shadow:0 0 10px var(--neon)}
+.xp-wrap{margin-top:6px}
+.xp-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:5px;font-family:Consolas,monospace;direction:ltr;flex-wrap:wrap}
+.gold-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:1px 12px;border-radius:999px;
+  border:1px solid var(--gold);color:var(--gold);background:rgba(255,210,74,.1);
+  font-weight:800;letter-spacing:1px;box-shadow:0 0 12px rgba(255,210,74,.25);
+  text-shadow:0 0 8px rgba(255,210,74,.5);
+}
+.gold-chip b{color:#fff;font-size:1.05rem;text-shadow:0 0 8px var(--gold)}
+.gold-chip.flash{animation:goldFlash .7s}
+@keyframes goldFlash{0%{transform:scale(1)}40%{transform:scale(1.18);box-shadow:0 0 26px var(--gold)}100%{transform:scale(1)}}
+.xp-bar{
+  height:20px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid var(--neon-soft);
+  overflow:hidden;position:relative;direction:ltr;
+}
+.xp-fill{
+  height:100%;width:0%;border-radius:12px;
+  background:linear-gradient(90deg,#0072ff,#00d2ff,#7ff0ff);
+  background-size:200% 100%;
+  box-shadow:0 0 14px var(--neon);
+  transition:width .9s cubic-bezier(.22,1,.36,1);
+  animation:flow 2.5s linear infinite;
+  position:relative;
+}
+.xp-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:translateX(-100%);animation:shine 2.2s ease-in-out infinite;
+}
+@keyframes flow{0%{background-position:0 0}100%{background-position:200% 0}}
+@keyframes shine{to{transform:translateX(100%)}}
+.hdr-sub{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;color:var(--muted);align-items:center}
+.hdr-sub span b{color:var(--neon);font-family:Consolas,monospace}
+
+/* ---------- Stats ---------- */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat-card{
+  background:rgba(4,12,26,.7);border:1px solid var(--neon-soft);border-radius:12px;padding:14px;
+  text-align:center;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--neon);box-shadow:0 0 16px var(--neon-soft)}
+.stat-card .icon{font-size:1.5rem;filter:drop-shadow(0 0 6px var(--neon))}
+.stat-card .code{font-family:Consolas,monospace;letter-spacing:3px;color:var(--neon);font-weight:800;font-size:.95rem;margin-top:2px}
+.stat-card .ar{font-size:.8rem;color:var(--muted)}
+.stat-card .val{font-family:Consolas,monospace;font-size:2.1rem;font-weight:900;color:#fff;text-shadow:0 0 12px var(--neon);line-height:1.2;margin:4px 0}
+.stat-card .mini{height:5px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;direction:ltr}
+.stat-card .mini i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 8px var(--neon);transition:width .8s}
+.stat-card.bump{animation:bump .6s}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.08);box-shadow:0 0 28px var(--neon)}100%{transform:scale(1)}}
+.stat-card[data-stat="str"]{--c:#ff5c6c}
+.stat-card[data-stat="int"]{--c:#00d2ff}
+.stat-card[data-stat="wil"]{--c:#ffb020}
+.stat-card[data-stat="vit"]{--c:#2dff9a}
+.stat-card .code{color:var(--c)}
+.stat-card .mini i{background:var(--c);box-shadow:0 0 8px var(--c)}
+
+/* ---------- Quests ---------- */
+.quests-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.progress-line{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.progress-line .bar{flex:1;height:8px;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden;position:relative;direction:ltr;border:1px solid var(--neon-faint)}
+.progress-line .bar i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 8px var(--neon);transition:width .6s,background .3s}
+.progress-line .bar::after{content:"";position:absolute;top:0;bottom:0;left:70%;width:2px;background:var(--warn);opacity:.9}
+.quest-list{list-style:none;display:flex;flex-direction:column;gap:9px;min-height:40px}
+.quest{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;
+  background:rgba(4,12,26,.65);border:1px solid var(--neon-faint);transition:all .25s;
+  user-select:none;
+}
+.quest:hover{border-color:var(--neon-soft);background:rgba(0,210,255,.07)}
+.quest.penalty{border-color:rgba(255,59,92,.5);background:rgba(255,59,92,.07)}
+.quest.penalty .qname::before{content:"☠ ";color:var(--danger)}
+.check{
+  flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--neon);
+  display:flex;align-items:center;justify-content:center;color:transparent;font-weight:900;
+  box-shadow:0 0 8px var(--neon-faint);transition:all .25s;background:transparent;font-size:1rem;
+}
+.quest.penalty .check{border-color:var(--danger)}
+.quest.done .check{background:var(--neon);color:#021018;box-shadow:0 0 14px var(--neon)}
+.quest.penalty.done .check{background:var(--danger);box-shadow:0 0 14px var(--danger)}
+.qbody{flex:1;min-width:0}
+.qname{font-weight:600;word-break:break-word}
+.quest.done .qname{text-decoration:line-through;color:var(--muted)}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:.72rem;font-family:Consolas,monospace;direction:ltr;justify-content:flex-end}
+.tag{padding:1px 8px;border-radius:6px;border:1px solid currentColor;letter-spacing:1px}
+.tag.xp{color:var(--neon)}
+.tag.gold{color:var(--gold)}
+.tag.str{color:#ff5c6c}.tag.int{color:#00d2ff}.tag.wil{color:#ffb020}.tag.vit{color:#2dff9a}
+.iconbtn{
+  flex:none;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;
+  padding:4px 7px;border-radius:6px;transition:.2s;
+}
+.iconbtn.del:hover{color:var(--danger);background:rgba(255,59,92,.12)}
+.iconbtn.edit:hover{color:var(--neon);background:var(--neon-faint)}
+.empty{color:var(--muted);text-align:center;padding:14px;font-size:.9rem;border:1px dashed var(--neon-faint);border-radius:10px}
+
+/* ---------- Forms ---------- */
+.add-form{display:grid;grid-template-columns:2fr 90px 1fr 1fr auto;gap:10px;align-items:end}
+.field label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:4px;font-family:Consolas,monospace;letter-spacing:1px}
+input,select{
+  width:100%;background:rgba(0,0,0,.45);border:1px solid var(--neon-soft);color:var(--text);
+  padding:9px 10px;border-radius:8px;font-family:inherit;font-size:.92rem;outline:none;transition:.2s;
+}
+input:focus,select:focus{border-color:var(--neon);box-shadow:0 0 10px var(--neon-soft)}
+select option{background:#08121f;color:var(--text)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  background:linear-gradient(180deg,rgba(0,210,255,.22),rgba(0,210,255,.08));
+  border:1px solid var(--neon);color:#fff;padding:9px 18px;border-radius:9px;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:.9rem;transition:all .2s;
+  text-shadow:0 0 8px var(--neon-soft);white-space:nowrap;
+}
+.btn:hover{box-shadow:0 0 18px var(--neon);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.danger{border-color:var(--danger);background:linear-gradient(180deg,rgba(255,59,92,.22),rgba(255,59,92,.07))}
+.btn.danger:hover{box-shadow:0 0 18px var(--danger)}
+.btn.warn{border-color:var(--warn);background:linear-gradient(180deg,rgba(255,176,32,.22),rgba(255,176,32,.07))}
+.btn.warn:hover{box-shadow:0 0 18px var(--warn)}
+.btn.gold{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,210,74,.25),rgba(255,210,74,.07))}
+.btn.gold:hover{box-shadow:0 0 18px var(--gold)}
+.btn.purple{border-color:var(--purple);background:linear-gradient(180deg,rgba(167,139,250,.28),rgba(167,139,250,.08))}
+.btn.purple:hover{box-shadow:0 0 18px var(--purple)}
+.btn.ghost{background:transparent}
+.btn.small{padding:5px 12px;font-size:.8rem}
+.btn.locked{opacity:.5}
+
+/* ---------- Mid grid: Dungeon + Shop ---------- */
+.mid-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+
+/* Dungeon */
+.dg-rewards{font-size:.78rem;color:var(--muted);margin-bottom:12px;font-family:Consolas,monospace;direction:ltr;text-align:right}
+.dg-rewards b{color:var(--purple)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  padding:6px 16px;border-radius:999px;border:1px solid rgba(167,139,250,.5);background:transparent;
+  color:var(--text);cursor:pointer;font-family:Consolas,"Segoe UI",monospace;font-weight:700;transition:.2s;font-size:.85rem;
+}
+.chip:hover{border-color:var(--purple)}
+.chip.active{background:rgba(167,139,250,.25);border-color:var(--purple);color:#fff;box-shadow:0 0 12px rgba(167,139,250,.5)}
+.dg-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dg-form .full{grid-column:1/-1}
+.dg-active{display:none;text-align:center}
+.dg-active.show{display:block}
+.dg-idle.hide{display:none}
+.ring-wrap{position:relative;width:190px;height:190px;margin:4px auto 10px}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(167,139,250,.15);stroke-width:8}
+.ring-fg{fill:none;stroke:var(--purple);stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--purple));transition:stroke-dashoffset .3s linear}
+.ring-time{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:Consolas,"Courier New",monospace;
+}
+.ring-time .t{font-size:2.3rem;font-weight:900;color:#fff;text-shadow:0 0 14px var(--purple);letter-spacing:2px;direction:ltr}
+.ring-time .s{font-size:.7rem;color:var(--purple);letter-spacing:3px}
+.dg-target{font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.dg-target b{color:var(--purple)}
+.dg-active.show .ring-wrap{animation:gatePulse 3s ease-in-out infinite}
+@keyframes gatePulse{0%,100%{filter:drop-shadow(0 0 4px rgba(167,139,250,.3))}50%{filter:drop-shadow(0 0 16px rgba(167,139,250,.7))}}
+.dg-stats{margin-top:12px;font-size:.78rem;color:var(--muted)}
+.dg-stats b{color:var(--purple);font-family:Consolas,monospace}
+
+/* Shop */
+.shop-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:14px;min-height:40px;max-height:300px;overflow:auto;padding-inline-end:4px}
+.shop-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+  background:rgba(4,12,26,.65);border:1px solid rgba(255,210,74,.2);transition:.25s;
+}
+.shop-item:hover{border-color:rgba(255,210,74,.6)}
+.shop-item .sname{flex:1;min-width:0;font-weight:600;word-break:break-word}
+.shop-item .price{font-family:Consolas,monospace;color:var(--gold);font-weight:800;direction:ltr;white-space:nowrap}
+.shop-add{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
+.shop-list::-webkit-scrollbar{width:6px}
+.shop-list::-webkit-scrollbar-thumb{background:rgba(255,210,74,.4);border-radius:6px}
+
+/* ---------- Log & backup ---------- */
+.bottom-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:18px}
+.log{list-style:none;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-inline-end:4px}
+.log li{
+  font-size:.85rem;padding:7px 10px;border-radius:8px;background:rgba(4,12,26,.6);
+  border-inline-start:3px solid var(--neon);display:flex;gap:10px;align-items:baseline;
+}
+.log li.success{border-color:var(--success)}
+.log li.danger{border-color:var(--danger)}
+.log li.warn{border-color:var(--warn)}
+.log li.level{border-color:var(--purple)}
+.log li.gold{border-color:var(--gold)}
+.log time{flex:none;color:var(--muted);font-family:Consolas,monospace;font-size:.7rem;direction:ltr}
+.log::-webkit-scrollbar{width:6px}
+.log::-webkit-scrollbar-thumb{background:var(--neon-soft);border-radius:6px}
+.backup-actions{display:flex;flex-direction:column;gap:10px}
+.backup-actions .row{display:flex;gap:10px;flex-wrap:wrap}
+.backup-actions .row .btn{flex:1}
+.hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+
+/* ---------- Toasts ---------- */
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;width:min(92vw,460px);pointer-events:none}
+.toast{
+  pointer-events:auto;background:rgba(3,10,22,.92);border:1px solid var(--neon);border-radius:10px;
+  padding:11px 16px;font-size:.9rem;box-shadow:0 0 18px var(--neon-soft);
+  animation:toastIn .4s cubic-bezier(.2,1.2,.4,1);font-family:Consolas,"Segoe UI",Tahoma,monospace;
+  backdrop-filter:blur(8px);
+}
+.toast.success{border-color:var(--success);box-shadow:0 0 18px rgba(45,255,154,.35);color:#c9ffe4}
+.toast.danger{border-color:var(--danger);box-shadow:0 0 18px rgba(255,59,92,.4);color:#ffd0d8}
+.toast.warn{border-color:var(--warn);box-shadow:0 0 18px rgba(255,176,32,.35);color:#ffe6bb}
+.toast.gold{border-color:var(--gold);box-shadow:0 0 18px rgba(255,210,74,.4);color:#fff3c4}
+.toast.purple{border-color:var(--purple);box-shadow:0 0 18px rgba(167,139,250,.45);color:#e7defe}
+.toast.out{animation:toastOut .35s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px) scale(.96)}}
+
+/* ---------- Modals ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:300;background:rgba(2,6,14,.82);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#confirmOverlay{z-index:350}
+.modal{max-width:420px;width:100%;text-align:center}
+.modal h3{color:var(--neon);margin-bottom:8px;text-shadow:0 0 10px var(--neon)}
+.modal p{color:var(--text);margin-bottom:18px;white-space:pre-line}
+.modal .actions{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.modal.form{text-align:right}
+.modal.form h3{text-align:center;margin-bottom:14px}
+.modal.form .field{margin-bottom:12px}
+.modal.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.levelup{
+  max-width:460px;width:100%;text-align:center;padding:34px 22px;position:relative;
+  animation:luIn .7s cubic-bezier(.2,1.3,.4,1);
+  border-color:var(--lu-color,var(--neon));
+  box-shadow:0 0 50px var(--lu-color,var(--neon)),inset 0 0 40px rgba(0,210,255,.1);
+}
+@keyframes luIn{from{transform:scale(.4) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.levelup .sys{font-family:Consolas,monospace;letter-spacing:5px;font-size:.78rem;color:var(--neon);margin-bottom:6px}
+.levelup h2{
+  font-family:Consolas,"Courier New",monospace;font-size:2.6rem;letter-spacing:6px;color:#fff;
+  text-shadow:0 0 20px var(--neon),0 0 40px var(--neon);animation:glitch 2.4s infinite;
+}
+@keyframes glitch{0%,92%,100%{transform:none}94%{transform:translate(2px,-1px);text-shadow:-2px 0 var(--danger),2px 0 var(--neon)}96%{transform:translate(-2px,1px)}}
+.levelup .big{
+  font-family:Consolas,monospace;font-size:6rem;font-weight:900;line-height:1.1;color:var(--neon);
+  text-shadow:0 0 30px var(--neon);margin:6px 0;
+}
+.levelup .msg{color:var(--muted);margin-bottom:6px}
+.levelup .rankline{font-family:Consolas,monospace;font-size:1.1rem;margin-bottom:18px;color:var(--lu-color,var(--neon));text-shadow:0 0 10px var(--lu-color,var(--neon))}
+.ring{position:absolute;inset:50% auto auto 50%;width:60px;height:60px;border:2px solid var(--neon);border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;animation:ringfx 2.4s ease-out infinite}
+.ring:nth-child(2){animation-delay:.8s}
+.ring:nth-child(3){animation-delay:1.6s}
+@keyframes ringfx{0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}
+.particle{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:410;box-shadow:0 0 8px currentColor;animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:26px;font-family:Consolas,monospace;letter-spacing:2px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .quests-grid,.bottom-grid,.mid-grid{grid-template-columns:1fr}
+  .add-form{grid-template-columns:1fr 1fr}
+  .add-form .f-name{grid-column:1/-1}
+  .add-form .f-btn{grid-column:1/-1}
+  .add-form .f-btn .btn{width:100%}
+}
+@media (max-width:520px){
+  .header{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .name-row{justify-content:center}
+  .level-chip{margin-inline-start:0}
+  .hdr-sub{justify-content:center}
+  .rank-badge{width:92px;height:92px}
+  #playerName{text-align:center}
+  .hdr-main{width:100%}
+  .shop-add{grid-template-columns:1fr 1fr}
+  .shop-add .field:first-child{grid-column:1/-1}
+  .shop-add .f-btn{grid-column:1/-1}
+  .shop-add .f-btn .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="system-tag">[ THE SYSTEM ]</div>
+
+  <!-- ===== Header / Status Window ===== -->
+  <section class="panel header" id="statusWindow">
+    <div class="rank-badge" id="rankBadge">
+      <span class="letter" id="rankLetter">E</span>
+      <span class="word">RANK</span>
+    </div>
+    <div class="hdr-main">
+      <div class="name-row">
+        <span class="name-label">PLAYER</span>
+        <input id="playerName" type="text" maxlength="20" spellcheck="false" aria-label="اسم اللاعب" placeholder="اسم اللاعب">
+        <div class="level-chip">LEVEL<b id="levelNum">1</b></div>
+      </div>
+      <div class="xp-wrap">
+        <div class="xp-meta">
+          <span id="xpText">0 / 100 XP</span>
+          <span class="gold-chip" id="goldChip">💰 GOLD <b id="goldVal">0</b></span>
+          <span id="xpPct">0%</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+      <div class="hdr-sub">
+        <span>إجمالي الـ XP: <b id="totalXP">0</b></span>
+        <span>المهام المنجزة: <b id="doneCount">0</b></span>
+        <span>سلسلة الأيام: <b id="streak">0</b> 🔥</span>
+        <span>التاريخ: <b id="todayLbl"></b></span>
+        <button class="btn small ghost" id="soundBtn" title="تشغيل/إيقاف الصوت">🔊 الصوت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats-grid" id="statsGrid"></section>
+
+  <!-- ===== Quests ===== -->
+  <section class="quests-grid">
+    <div class="panel">
+      <div class="panel-title">
+        <span>⚡ المهام اليومية</span><span class="en">DAILY QUESTS</span><span class="spacer"></span>
+        <button class="btn small warn" id="newDayBtn">☀ بدء يوم جديد</button>
+      </div>
+      <div class="progress-line">
+        <span id="dailyProgText">0 / 0</span>
+        <div class="bar"><i id="dailyProgFill"></i></div>
+        <span>الحد الأدنى 70%</span>
+      </div>
+      <ul class="quest-list" id="dailyList"></ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>🗡 المهام الجانبية والطارئة</span><span class="en">SIDE QUESTS</span>
+      </div>
+      <ul class="quest-list" id="sideList"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Add quest ===== -->
+  <section class="panel" style="margin-bottom:18px">
+    <div class="panel-title"><span>＋ إضافة مهمة جديدة</span><span class="en">NEW QUEST</span></div>
+    <form class="add-form" id="addForm" autocomplete="off">
+      <div class="field f-name"><label for="qName">اسم المهمة</label><input id="qName" type="text" maxlength="60" placeholder="مثال: قراءة 30 دقيقة" required></div>
+      <div class="field"><label for="qXp">XP</label><input id="qXp" type="number" min="1" max="500" value="20" required></div>
+      <div class="field"><label for="qStat">الإحصائية</label>
+        <select id="qStat">
+          <option value="str">STR — القوة</option>
+          <option value="int">INT — الذكاء</option>
+          <option value="wil">WIL — الانضباط</option>
+          <option value="vit">VIT — الحيوية</option>
+        </select>
+      </div>
+      <div class="field"><label for="qType">النوع</label>
+        <select id="qType">
+          <option value="daily">يومية متكررة</option>
+          <option value="side">جانبية / طارئة</option>
+        </select>
+      </div>
+      <div class="field f-btn"><button class="btn" type="submit">إضافة</button></div>
+    </form>
+  </section>
+
+  <!-- ===== Dungeon + Shop ===== -->
+  <section class="mid-grid">
+
+    <!-- Dungeon Gate -->
+    <div class="panel purple-panel" id="dungeonPanel">
+      <div class="panel-title"><span>🌀 بوابة الزنزانة</span><span class="en">DUNGEON GATE</span></div>
+      <div class="dg-rewards">REWARD: <b>+30 XP</b> · <b>+15 GOLD</b> · <b>+2 STAT</b></div>
+
+      <div class="dg-idle" id="dgIdle">
+        <div class="chips" id="dgChips">
+          <button type="button" class="chip" data-min="25">25 دقيقة</button>
+          <button type="button" class="chip" data-min="50">50 دقيقة</button>
+          <button type="button" class="chip" data-min="custom">وقت مخصص</button>
+        </div>
+        <div class="dg-form">
+          <div class="field" id="dgCustomWrap" style="display:none">
+            <label for="dgCustom">الدقائق (1–180)</label>
+            <input id="dgCustom" type="number" min="1" max="180" value="30">
+          </div>
+          <div class="field" id="dgStatWrap" style="grid-column:1/-1">
+            <label for="dgStat">الإحصائية المستهدفة</label>
+            <select id="dgStat">
+              <option value="int">INT — الذكاء</option>
+              <option value="str">STR — القوة</option>
+              <option value="wil">WIL — الانضباط</option>
+              <option value="vit">VIT — الحيوية</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn purple" id="dgStart" style="width:100%">⚔ دخول الزنزانة</button>
+      </div>
+
+      <div class="dg-active" id="dgActive">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="dgRing" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-time"><span class="t" id="dgTime">25:00</span><span class="s">DUNGEON ACTIVE</span></div>
+        </div>
+        <div class="dg-target">الهدف: <b id="dgTarget">INT</b> — ابقَ مركزاً حتى ينتهي الوقت</div>
+        <button class="btn danger small" id="dgAbandon">🏃 الانسحاب من الزنزانة</button>
+      </div>
+      <div class="dg-stats">الزنازين المُنجزة: <b id="dgCleared">0</b></div>
+    </div>
+
+    <!-- Rewards Shop -->
+    <div class="panel gold-panel">
+      <div class="panel-title">
+        <span>🛒 متجر المكافآت</span><span class="en">REWARDS SHOP</span><span class="spacer"></span>
+        <span class="gold-chip">💰 <b id="shopGold">0</b></span>
+      </div>
+      <ul class="shop-list" id="shopList"></ul>
+      <form class="shop-add" id="shopForm" autocomplete="off">
+        <div class="field"><label for="sName">اسم المكافأة</label><input id="sName" type="text" maxlength="40" placeholder="مثال: ساعة ألعاب" required></div>
+        <div class="field"><label for="sPrice">السعر (GOLD)</label><input id="sPrice" type="number" min="1" max="100000" value="100" required></div>
+        <div class="field f-btn"><button class="btn gold" type="submit">إضافة</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Log & Backup ===== -->
+  <section class="bottom-grid">
+    <div class="panel">
+      <div class="panel-title"><span>📜 سجل الإنجازات</span><span class="en">ACHIEVEMENT LOG</span><span class="spacer"></span>
+        <button class="btn small ghost" id="clearLogBtn">مسح السجل</button></div>
+      <ul class="log" id="logList"></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>💾 النسخ الاحتياطي</span><span class="en">BACKUP</span></div>
+      <div class="backup-actions">
+        <div class="row">
+          <button class="btn" id="exportBtn">⬇ تصدير JSON</button>
+          <button class="btn" id="importBtn">⬆ استيراد JSON</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn danger" id="resetBtn">⚠ إعادة ضبط النظام (Reset)</button>
+        <p class="hint">يتم الحفظ تلقائياً في متصفحك (localStorage). صدّر نسخة احتياطية بين فترة وأخرى للحفاظ على تقدمك.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>[ THE SYSTEM v2.0 — ARISE ]</footer>
+</div>
+
+<div id="toasts"></div>
+
+<!-- Confirm modal -->
+<div class="overlay" id="confirmOverlay">
+  <div class="panel modal">
+    <h3 id="confirmTitle">تأكيد</h3>
+    <p id="confirmMsg"></p>
+    <div class="actions">
+      <button class="btn" id="confirmOk">تأكيد</button>
+      <button class="btn ghost" id="confirmCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit quest modal -->
+<div class="overlay" id="editOverlay">
+  <form class="panel modal form" id="editForm" autocomplete="off">
+    <h3>✏️ تعديل المهمة</h3>
+    <div class="field"><label for="eName">اسم المهمة</label><input id="eName" type="text" maxlength="60" required></div>
+    <div class="two">
+      <div class="field"><label for="eXp">XP</label><input id="eXp" type="number" min="1" max="500" required></div>
+      <div class="field"><label for="eStat">الإحصائية</label>
+        <select id="eStat">
+          <option value="str">STR — القوة</option>
+          <option value="int">INT — الذكاء</option>
+          <option value="wil">WIL — الانضباط</option>
+          <option value="vit">VIT — الحيوية</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label for="eType">النوع</label>
+      <select id="eType">
+        <option value="daily">يومية متكررة</option>
+        <option value="side">جانبية / طارئة</option>
+      </select>
+    </div>
+    <p class="hint" id="eHint" style="display:none;margin-bottom:10px">هذه المهمة منجزة: تغيير الـ XP أو الإحصائية سيُعدّل مكافآتك المكتسبة منها تلقائياً.</p>
+    <div class="actions">
+      <button class="btn" type="submit">💾 حفظ</button>
+      <button class="btn ghost" type="button" id="editCancel">إلغاء</button>
+    </div>
+  </form>
+</div>
+
+<!-- Level up modal -->
+<div class="overlay" id="luOverlay">
+  <div class="panel levelup" id="luBox">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <div class="sys">[ SYSTEM NOTIFICATION ]</div>
+    <h2>LEVEL UP!</h2>
+    <div class="big" id="luLevel">2</div>
+    <div class="msg" id="luMsg">[النظام: لقد ارتقيت إلى مستوى جديد]</div>
+    <div class="rankline" id="luRank"></div>
+    <button class="btn" id="luClose">متابعة</button>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   الإعدادات والثوابت
+   (نفس مفتاح التخزين في v1 للحفاظ على بياناتك القديمة)
+   ========================================================= */
+const KEY = 'solo_system_v1';
+
+const STAT_META = {
+  str: { code: 'STR', ar: 'القوة',     icon: '⚔️' },
+  int: { code: 'INT', ar: 'الذكاء',    icon: '🧠' },
+  wil: { code: 'WIL', ar: 'الانضباط',  icon: '🔥' },
+  vit: { code: 'VIT', ar: 'الحيوية',   icon: '❤️' }
+};
+
+const RANKS = [
+  { r: 'E', min: 1,   max: 10,       color: '#9aa4b2' },
+  { r: 'D', min: 11,  max: 25,       color: '#4ade80' },
+  { r: 'C', min: 26,  max: 45,       color: '#00d2ff' },
+  { r: 'B', min: 46,  max: 70,       color: '#a78bfa' },
+  { r: 'A', min: 71,  max: 99,       color: '#ffb020' },
+  { r: 'S', min: 100, max: Infinity, color: '#ff3b5c' }
+];
+
+const PENALTY_XP = 15;          // خصم XP عند الفشل
+const PASS_RATIO = 0.7;         // نسبة النجاح المطلوبة
+const DUNGEON_REWARD = { xp: 30, gold: 15, stat: 2 };
+const DUNGEON_MAX_MIN = 180;
+
+/* XP المطلوب للانتقال من مستوى لآخر: يبدأ 100 ويزيد 5 كل مستوى */
+const need = lvl => 100 + (lvl - 1) * 5;
+const cum = lvl => 100 * (lvl - 1) + 5 * (lvl - 1) * (lvl - 2) / 2;
+function levelOf(total) {
+  let l = 1, rem = total;
+  while (rem >= need(l)) { rem -= need(l); l++; }
+  return l;
+}
+const rankOf = lvl => RANKS.find(x => lvl >= x.min && lvl <= x.max) || RANKS[0];
+const statGain = xp => Math.max(1, Math.round(xp / 20));
+const goldOf = xp => Math.max(1, Math.floor(xp / 2));   // نصف قيمة الـ XP
+
+/* =========================================================
+   الحالة والتخزين
+   ========================================================= */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function defaultShop() {
+  return [
+    { id: uid(), name: 'ساعة ألعاب', price: 100 },
+    { id: uid(), name: 'وجبة مفتوحة', price: 250 }
+  ];
+}
+
+function defaultState() {
+  return {
+    name: 'اللاعب',
+    totalXP: 0,
+    gold: 0,
+    stats: { str: 5, int: 5, wil: 5, vit: 5 },
+    quests: [
+      { id: uid(), name: 'تمرين رياضي 30 دقيقة', xp: 30, stat: 'str', type: 'daily', done: false, statGain: 0, goldGain: 0 },
+      { id: uid(), name: 'قراءة 20 صفحة', xp: 25, stat: 'int', type: 'daily', done: false, statGain: 0, goldGain: 0 },
+      { id: uid(), name: 'الاستيقاظ مبكراً', xp: 20, stat: 'wil', type: 'daily', done: false, statGain: 0, goldGain: 0 },
+      { id: uid(), name: 'شرب 2 لتر من الماء', xp: 15, stat: 'vit', type: 'daily', done: false, statGain: 0, goldGain: 0 },
+      { id: uid(), name: 'ترتيب الغرفة', xp: 20, stat: 'wil', type: 'side', done: false, statGain: 0, goldGain: 0 }
+    ],
+    shop: defaultShop(),
+    dungeon: null,
+    dungeonsCleared: 0,
+    log: [],
+    streak: 0,
+    lastDay: todayStr(),
+    completedCount: 0,
+    sound: true
+  };
+}
+
+function normalize(data) {
+  const d = defaultState();
+  if (!data || typeof data !== 'object') return d;
+  const num = (v, def, min = 0) => (typeof v === 'number' && isFinite(v) ? Math.max(min, Math.floor(v)) : def);
+  const s = {
+    name: typeof data.name === 'string' && data.name.trim() ? data.name.trim().slice(0, 20) : d.name,
+    totalXP: num(data.totalXP, 0),
+    gold: 0,
+    stats: {
+      str: num(data.stats && data.stats.str, 5),
+      int: num(data.stats && data.stats.int, 5),
+      wil: num(data.stats && data.stats.wil, 5),
+      vit: num(data.stats && data.stats.vit, 5)
+    },
+    quests: [],
+    shop: [],
+    dungeon: null,
+    dungeonsCleared: num(data.dungeonsCleared, 0),
+    log: [],
+    streak: num(data.streak, 0),
+    lastDay: typeof data.lastDay === 'string' && DATE_RE.test(data.lastDay) ? data.lastDay : todayStr(),
+    completedCount: num(data.completedCount, 0),
+    sound: data.sound !== false
+  };
+
+  // Gold: للنسخ القديمة (v1) بلا رصيد نمنحك رصيداً يعادل نصف الـ XP المكتسب سابقاً
+  s.gold = (typeof data.gold === 'number' && isFinite(data.gold))
+    ? Math.max(0, Math.floor(data.gold))
+    : Math.floor(s.totalXP / 2);
+
+  if (Array.isArray(data.quests)) {
+    data.quests.slice(0, 300).forEach(q => {
+      if (!q || typeof q.name !== 'string') return;
+      const xp = Math.min(500, num(q.xp, 10, 1));
+      const done = !!q.done;
+      s.quests.push({
+        id: typeof q.id === 'string' ? q.id : uid(),
+        name: q.name.slice(0, 60),
+        xp,
+        stat: STAT_META[q.stat] ? q.stat : 'wil',
+        type: q.type === 'daily' ? 'daily' : 'side',
+        done,
+        statGain: num(q.statGain, 0),
+        goldGain: (typeof q.goldGain === 'number' && isFinite(q.goldGain))
+          ? Math.max(0, Math.floor(q.goldGain))
+          : (done ? goldOf(xp) : 0),
+        penalty: !!q.penalty
+      });
+    });
+  }
+
+  if (Array.isArray(data.shop)) {
+    data.shop.slice(0, 100).forEach(it => {
+      if (!it || typeof it.name !== 'string') return;
+      const price = num(it.price, 0, 0);
+      if (price < 1) return;
+      s.shop.push({ id: typeof it.id === 'string' ? it.id : uid(), name: it.name.slice(0, 40), price: Math.min(100000, price) });
+    });
+  } else {
+    s.shop = defaultShop();   // نسخة v1 بلا متجر: نضيف مكافأتين كمثال (يمكنك حذفهما)
+  }
+
+  const dg = data.dungeon;
+  if (dg && typeof dg === 'object' && typeof dg.endAt === 'number' && isFinite(dg.endAt)
+      && typeof dg.minutes === 'number' && dg.minutes >= 1 && dg.minutes <= DUNGEON_MAX_MIN && STAT_META[dg.stat]) {
+    s.dungeon = { start: num(dg.start, dg.endAt - dg.minutes * 60000), endAt: Math.floor(dg.endAt), minutes: Math.floor(dg.minutes), stat: dg.stat };
+  }
+
+  if (Array.isArray(data.log)) {
+    data.log.slice(0, 200).forEach(e => {
+      if (!e || typeof e.text !== 'string') return;
+      s.log.push({ t: num(e.t, Date.now()), text: e.text.slice(0, 200), kind: ['success', 'danger', 'warn', 'level', 'gold', 'info'].includes(e.kind) ? e.kind : 'info' });
+    });
+  }
+  return s;
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return normalize(JSON.parse(raw));
+  } catch (e) { /* ignore */ }
+  return defaultState();
+}
+let S = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+}
+
+/* =========================================================
+   الصوت (Web Audio API)
+   ========================================================= */
+let AC = null;
+function audio() {
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    AC = new C();
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(freq, start, dur, type = 'sine', vol = 0.12, slideTo = null) {
+  if (!S.sound) return;
+  const ac = audio(); if (!ac) return;
+  const t0 = ac.currentTime + start;
+  const o = ac.createOscillator();
+  const g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+const SFX = {
+  click()    { tone(900, 0, 0.05, 'square', 0.05); },
+  complete() { tone(660, 0, 0.1, 'triangle', 0.13); tone(880, 0.09, 0.1, 'triangle', 0.13); tone(1320, 0.18, 0.22, 'sine', 0.12); },
+  undo()     { tone(500, 0, 0.12, 'triangle', 0.1, 300); },
+  levelup()  { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.28, 'triangle', 0.14)); tone(2093, 0.6, 0.6, 'sine', 0.08); },
+  alert()    { tone(440, 0, 0.18, 'sawtooth', 0.09, 220); tone(330, 0.2, 0.3, 'sawtooth', 0.09, 150); },
+  notify()   { tone(1200, 0, 0.07, 'sine', 0.1); tone(1600, 0.08, 0.1, 'sine', 0.1); },
+  // صوت شراء مميز: رنين عملات متتالي
+  purchase() {
+    tone(1568, 0, 0.08, 'square', 0.07); tone(2093, 0.08, 0.1, 'square', 0.07);
+    tone(1568, 0.22, 0.07, 'square', 0.06); tone(2349, 0.29, 0.28, 'triangle', 0.1);
+    tone(3136, 0.34, 0.3, 'sine', 0.05);
+  },
+  // فتح بوابة الزنزانة
+  gate()     { tone(160, 0, 0.55, 'sawtooth', 0.08, 640); tone(320, 0.1, 0.5, 'sine', 0.08, 960); },
+  // صوت انتصار عند إنهاء الزنزانة
+  victory()  {
+    [392, 392, 392, 523].forEach((f, i) => tone(f, i * 0.14, i === 3 ? 0.5 : 0.12, 'triangle', 0.14));
+    [659, 784, 1047].forEach(f => tone(f, 0.62, 0.8, 'sine', 0.09));
+    tone(1568, 0.75, 0.7, 'triangle', 0.08);
+  }
+};
+
+/* =========================================================
+   أدوات الواجهة
+   ========================================================= */
+const $ = id => document.getElementById(id);
+
+function toast(text, kind = 'info', ms = 3600) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.textContent = text;
+  $('toasts').appendChild(el);
+  while ($('toasts').children.length > 5) $('toasts').firstChild.remove();
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 380); }, ms);
+}
+
+function addLog(text, kind = 'info') {
+  S.log.unshift({ t: Date.now(), text, kind });
+  if (S.log.length > 200) S.log.length = 200;
+}
+
+function ask(title, msg, okText = 'تأكيد', okClass = '') {
+  return new Promise(resolve => {
+    $('confirmTitle').textContent = title;
+    $('confirmMsg').textContent = msg;
+    const ok = $('confirmOk'), cancel = $('confirmCancel'), ov = $('confirmOverlay');
+    ok.textContent = okText;
+    ok.className = 'btn ' + okClass;
+    ov.classList.add('show');
+    const done = v => {
+      ov.classList.remove('show');
+      ok.onclick = cancel.onclick = ov.onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(v);
+    };
+    const onKey = e => { if (e.key === 'Escape') done(false); };
+    document.addEventListener('keydown', onKey);
+    ok.onclick = () => { SFX.click(); done(true); };
+    cancel.onclick = () => { SFX.click(); done(false); };
+    ov.onclick = e => { if (e.target === ov) done(false); };
+    ok.focus();
+  });
+}
+
+function burst(color) {
+  const n = 28;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+    const dist = 140 + Math.random() * 220;
+    p.style.left = '50%'; p.style.top = '50%';
+    p.style.color = p.style.background = color;
+    p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    p.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1700);
+  }
+}
+
+function showLevelUp(level, rankChanged) {
+  const rk = rankOf(level);
+  $('luBox').style.setProperty('--lu-color', rk.color);
+  $('luLevel').textContent = level;
+  $('luMsg').textContent = '[النظام: لقد ارتقيت إلى المستوى ' + level + ']';
+  $('luRank').textContent = rankChanged
+    ? '★ ترقية رتبة! — RANK ' + rk.r + ' ★'
+    : 'RANK ' + rk.r;
+  $('luOverlay').classList.add('show');
+  SFX.levelup();
+  burst(rk.color);
+  setTimeout(() => $('luClose').focus(), 50);
+}
+function closeLevelUp() { $('luOverlay').classList.remove('show'); }
+
+function flashGold() {
+  const c = $('goldChip');
+  c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
+
+/* =========================================================
+   المنطق الأساسي
+   ========================================================= */
+function applyXP(delta) {
+  const beforeLvl = levelOf(S.totalXP);
+  const beforeRank = rankOf(beforeLvl).r;
+  S.totalXP = Math.max(0, S.totalXP + delta);
+  const afterLvl = levelOf(S.totalXP);
+  const afterRank = rankOf(afterLvl).r;
+  if (afterLvl > beforeLvl) {
+    const rc = afterRank !== beforeRank;
+    addLog('LEVEL UP! وصلت إلى المستوى ' + afterLvl + (rc ? ' — رتبة ' + afterRank : ''), 'level');
+    showLevelUp(afterLvl, rc);
+  } else if (afterLvl < beforeLvl) {
+    addLog('تراجع المستوى إلى ' + afterLvl, 'warn');
+  }
+}
+
+function bumpStat(key) {
+  const card = document.querySelector('.stat-card[data-stat="' + key + '"]');
+  if (card) { card.classList.remove('bump'); void card.offsetWidth; card.classList.add('bump'); }
+}
+
+function toggleQuest(id) {
+  const q = S.quests.find(x => x.id === id);
+  if (!q) return;
+  if (!q.done) {
+    q.done = true;
+    q.statGain = statGain(q.xp);
+    q.goldGain = goldOf(q.xp);
+    S.stats[q.stat] += q.statGain;
+    S.gold += q.goldGain;
+    S.completedCount++;
+    toast('[تنبيه: تم إكمال المهمة واكتساب ' + q.xp + ' XP]', 'success');
+    setTimeout(() => toast('[+' + q.statGain + ' ' + STAT_META[q.stat].code + ' — +' + q.goldGain + ' GOLD]', 'gold', 2800), 200);
+    addLog('أُنجزت: ' + q.name + ' (+' + q.xp + ' XP، +' + q.goldGain + ' GOLD، +' + q.statGain + ' ' + STAT_META[q.stat].code + ')', 'success');
+    SFX.complete();
+    applyXP(q.xp);
+    render();
+    bumpStat(q.stat);
+    flashGold();
+  } else {
+    q.done = false;
+    S.stats[q.stat] = Math.max(0, S.stats[q.stat] - q.statGain);
+    S.gold = Math.max(0, S.gold - q.goldGain);
+    S.completedCount = Math.max(0, S.completedCount - 1);
+    toast('[تنبيه: تم التراجع عن المهمة — خُصم ' + q.xp + ' XP و ' + q.goldGain + ' GOLD]', 'warn');
+    addLog('تم التراجع عن: ' + q.name + ' (-' + q.xp + ' XP، -' + q.goldGain + ' GOLD)', 'warn');
+    q.statGain = 0; q.goldGain = 0;
+    SFX.undo();
+    applyXP(-q.xp);
+    render();
+  }
+  save();
+}
+
+function deleteQuest(id) {
+  const q = S.quests.find(x => x.id === id);
+  if (!q) return;
+  ask('حذف المهمة', 'هل تريد حذف المهمة:\n«' + q.name + '»؟', 'حذف', 'danger').then(ok => {
+    if (!ok) return;
+    S.quests = S.quests.filter(x => x.id !== id);
+    addLog('حُذفت المهمة: ' + q.name, 'info');
+    SFX.click();
+    render(); save();
+  });
+}
+
+/* ---------- تعديل المهمة ---------- */
+let editingId = null;
+function openEdit(id) {
+  const q = S.quests.find(x => x.id === id);
+  if (!q) return;
+  editingId = id;
+  $('eName').value = q.name;
+  $('eXp').value = q.xp;
+  $('eStat').value = q.stat;
+  $('eType').value = q.type;
+  $('eHint').style.display = q.done ? 'block' : 'none';
+  $('editOverlay').classList.add('show');
+  setTimeout(() => { $('eName').focus(); $('eName').select(); }, 40);
+}
+function closeEdit() { $('editOverlay').classList.remove('show'); editingId = null; }
+
+function saveEdit() {
+  const q = S.quests.find(x => x.id === editingId);
+  if (!q) { closeEdit(); return; }
+  const name = $('eName').value.trim().slice(0, 60);
+  let xp = parseInt($('eXp').value, 10);
+  if (!name) { toast('[تنبيه: أدخل اسم المهمة]', 'warn'); return; }
+  if (!isFinite(xp) || xp < 1) xp = 1;
+  if (xp > 500) xp = 500;
+  const stat = STAT_META[$('eStat').value] ? $('eStat').value : q.stat;
+  const type = $('eType').value === 'daily' ? 'daily' : 'side';
+
+  let xpDelta = 0;
+  if (q.done && (xp !== q.xp || stat !== q.stat)) {
+    // أعد حساب المكافآت المكتسبة من هذه المهمة المنجزة بالقيم الجديدة
+    xpDelta = xp - q.xp;
+    S.stats[q.stat] = Math.max(0, S.stats[q.stat] - q.statGain);
+    const newSG = statGain(xp), newG = goldOf(xp);
+    S.stats[stat] += newSG;
+    S.gold = Math.max(0, S.gold - q.goldGain + newG);
+    q.statGain = newSG;
+    q.goldGain = newG;
+  }
+  q.name = name; q.xp = xp; q.stat = stat; q.type = type;
+
+  addLog('عُدّلت المهمة: ' + q.name + ' (' + q.xp + ' XP — ' + STAT_META[q.stat].code + ' — ' + (q.type === 'daily' ? 'يومية' : 'جانبية') + ')', 'info');
+  toast('[النظام: تم حفظ تعديل المهمة]', 'success', 2600);
+  SFX.notify();
+  closeEdit();
+  if (xpDelta) applyXP(xpDelta);
+  render(); save();
+}
+
+/* ---------- نهاية اليوم (مشترك بين اليدوي والتلقائي) ---------- */
+function runDayEnd(auto, gapDays) {
+  const dailies = S.quests.filter(q => q.type === 'daily');
+  const done = dailies.filter(q => q.done).length;
+  const ratio = dailies.length ? done / dailies.length : 1;
+  const pct = Math.round(ratio * 100);
+  const failing = dailies.length > 0 && ratio < PASS_RATIO;
+  const tag = auto ? ' (تلقائي' + (gapDays > 1 ? ' — غياب ' + gapDays + ' أيام' : '') + ')' : '';
+
+  if (failing) {
+    const floor = cum(levelOf(S.totalXP)); // لا نهبط مستوى بسبب العقاب
+    const before = S.totalXP;
+    S.totalXP = Math.max(floor, S.totalXP - PENALTY_XP);
+    const lost = before - S.totalXP;
+    S.streak = 0;
+    if (!S.quests.some(q => q.penalty && !q.done)) {
+      S.quests.push({
+        id: uid(), name: 'مهمة عقاب: 20 تمرين ضغط + 20 سكوات', xp: 15, stat: 'vit',
+        type: 'side', done: false, statGain: 0, goldGain: 0, penalty: true
+      });
+    }
+    addLog('يوم فاشل (' + pct + '%) — خُصم ' + lost + ' XP وظهرت مهمة عقاب' + tag, 'danger');
+    toast('[تحذير: ' + (auto ? 'دخل يوم جديد — ' : '') + 'لم تُكمل 70% من المهام (' + pct + '%) — خُصم ' + lost + ' XP]', 'danger', 6000);
+    setTimeout(() => toast('[تم تفعيل مهمة العقاب في المهام الجانبية]', 'danger', 6000), 300);
+    SFX.alert();
+  } else {
+    if (dailies.length) {
+      S.streak++;
+      addLog('يوم ناجح (' + pct + '%) — السلسلة: ' + S.streak + tag, 'success');
+      toast('[النظام: ' + (auto ? 'دخل يوم جديد — ' : '') + 'يوم ناجح (' + pct + '%)! السلسلة: ' + S.streak + ' 🔥]', 'success', 5000);
+    } else {
+      addLog('بدأ يوم جديد' + tag, 'info');
+      toast('[النظام: بدأ يوم جديد]', 'info');
+    }
+    SFX.notify();
+  }
+
+  dailies.forEach(q => { q.done = false; q.statGain = 0; q.goldGain = 0; });
+  setTimeout(() => toast('[النظام: تم تصفير علامات المهام اليومية]', 'info', 3200), 600);
+  S.lastDay = todayStr();
+}
+
+function daysBetween(a, b) {
+  const pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+  const da = Date.UTC(pa[0], pa[1] - 1, pa[2]), db = Date.UTC(pb[0], pb[1] - 1, pb[2]);
+  return Math.round((db - da) / 86400000);
+}
+
+/* التصفير التلقائي: يعمل عند فتح الصفحة وكل 15 ثانية (يلتقط منتصف الليل) */
+function checkNewDay() {
+  const today = todayStr();
+  if (today > S.lastDay) {            // مقارنة نصية صحيحة لصيغة YYYY-MM-DD
+    const gap = daysBetween(S.lastDay, today);
+    runDayEnd(true, gap);
+    render(); save();
+  }
+}
+
+async function newDayManual() {
+  const dailies = S.quests.filter(q => q.type === 'daily');
+  const done = dailies.filter(q => q.done).length;
+  const ratio = dailies.length ? done / dailies.length : 1;
+  const pct = Math.round(ratio * 100);
+  const failing = dailies.length > 0 && ratio < PASS_RATIO;
+
+  const msg = dailies.length
+    ? 'أنجزت ' + done + ' من ' + dailies.length + ' مهمة يومية (' + pct + '%).\n' +
+      (failing
+        ? 'النسبة أقل من 70% — سيُخصم ' + PENALTY_XP + ' XP وستظهر «مهمة عقاب».'
+        : 'أحسنت! سيتم تمديد سلسلة أيامك.') +
+      '\n\nسيتم تصفير علامات المهام اليومية.\n(ملاحظة: النظام يصفّر تلقائياً عند دخول يوم جديد، وهذا الزر لإنهاء اليوم يدوياً.)'
+    : 'لا توجد مهام يومية. سيبدأ يوم جديد.';
+  const ok = await ask('بدء يوم جديد', msg, 'بدء اليوم', 'warn');
+  if (!ok) return;
+  runDayEnd(false, 0);
+  render(); save();
+}
+
+/* =========================================================
+   متجر المكافآت
+   ========================================================= */
+async function buyItem(id) {
+  const it = S.shop.find(x => x.id === id);
+  if (!it) return;
+  if (S.gold < it.price) {
+    toast('[تنبيه: رصيدك غير كافٍ — تحتاج ' + (it.price - S.gold) + ' GOLD إضافية]', 'danger');
+    SFX.alert();
+    return;
+  }
+  const ok = await ask('تأكيد الشراء',
+    'شراء «' + it.name + '» مقابل ' + it.price + ' GOLD؟\nرصيدك بعد الشراء: ' + (S.gold - it.price) + ' GOLD',
+    'شراء', 'gold');
+  if (!ok) return;
+  if (S.gold < it.price) { toast('[تنبيه: رصيدك غير كافٍ]', 'danger'); return; }
+  S.gold -= it.price;
+  addLog('🛒 اشتريت مكافأة: ' + it.name + ' (-' + it.price + ' GOLD)', 'gold');
+  toast('[النظام: تم شراء المكافأة — ' + it.name + ' (-' + it.price + ' GOLD) — استمتع بها!]', 'gold', 4500);
+  SFX.purchase();
+  render(); save();
+  flashGold();
+}
+
+function deleteShopItem(id) {
+  const it = S.shop.find(x => x.id === id);
+  if (!it) return;
+  ask('حذف المكافأة', 'هل تريد حذف «' + it.name + '» من المتجر؟', 'حذف', 'danger').then(ok => {
+    if (!ok) return;
+    S.shop = S.shop.filter(x => x.id !== id);
+    SFX.click();
+    render(); save();
+  });
+}
+
+/* =========================================================
+   بوابة الزنزانة (مؤقت التركيز)
+   ========================================================= */
+const RING_C = 2 * Math.PI * 52;
+let dgChoice = '25';          // '25' | '50' | 'custom'
+const BASE_TITLE = document.title;
+
+function fmtTime(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+  const mm = String(m).padStart(2, '0'), ss = String(s).padStart(2, '0');
+  return h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss;
+}
+
+function selectedMinutes() {
+  if (dgChoice === 'custom') {
+    let v = parseInt($('dgCustom').value, 10);
+    if (!isFinite(v) || v < 1) v = 1;
+    if (v > DUNGEON_MAX_MIN) v = DUNGEON_MAX_MIN;
+    return v;
+  }
+  return parseInt(dgChoice, 10);
+}
+
+function startDungeon() {
+  if (S.dungeon) return;
+  const minutes = selectedMinutes();
+  const stat = STAT_META[$('dgStat').value] ? $('dgStat').value : 'int';
+  const now = Date.now();
+  S.dungeon = { start: now, endAt: now + minutes * 60000, minutes, stat };
+  addLog('🌀 دخلت الزنزانة: ' + minutes + ' دقيقة — الهدف ' + STAT_META[stat].code, 'level');
+  toast('[النظام: فُتحت بوابة الزنزانة — ' + minutes + ' دقيقة من التركيز. ابقَ في المهمة!]', 'purple', 4500);
+  SFX.gate();
+  save(); renderDungeon(); render();
+  tickDungeon();
+}
+
+async function abandonDungeon() {
+  if (!S.dungeon) return;
+  const ok = await ask('الانسحاب من الزنزانة', 'إذا انسحبت الآن فلن تحصل على أي مكافأة.\nهل تريد الانسحاب؟', 'انسحاب', 'danger');
+  if (!ok || !S.dungeon) return;
+  addLog('🏃 انسحبت من الزنزانة قبل انتهائها', 'warn');
+  toast('[تنبيه: انسحبت من الزنزانة — لا مكافأة]', 'warn');
+  S.dungeon = null;
+  document.title = BASE_TITLE;
+  SFX.undo();
+  save(); renderDungeon(); render();
+}
+
+function completeDungeon(late) {
+  const dg = S.dungeon;
+  if (!dg) return;
+  S.dungeon = null;
+  document.title = BASE_TITLE;
+  S.dungeonsCleared++;
+  S.stats[dg.stat] += DUNGEON_REWARD.stat;
+  S.gold += DUNGEON_REWARD.gold;
+  addLog('🏆 أُغلقت الزنزانة (' + dg.minutes + ' د): +' + DUNGEON_REWARD.xp + ' XP، +' + DUNGEON_REWARD.gold + ' GOLD، +' + DUNGEON_REWARD.stat + ' ' + STAT_META[dg.stat].code, 'success');
+  toast('[النظام: ' + (late ? 'انتهت الزنزانة أثناء غيابك' : 'تم إغلاق الزنزانة بنجاح') + '! +' + DUNGEON_REWARD.xp + ' XP · +' + DUNGEON_REWARD.gold + ' GOLD · +' + DUNGEON_REWARD.stat + ' ' + STAT_META[dg.stat].code + ']', 'purple', 7000);
+  SFX.victory();
+  applyXP(DUNGEON_REWARD.xp);
+  save(); renderDungeon(); render();
+  bumpStat(dg.stat);
+  flashGold();
+}
+
+function tickDungeon() {
+  const dg = S.dungeon;
+  if (!dg) return;
+  const left = dg.endAt - Date.now();
+  if (left <= 0) {
+    completeDungeon(document.hidden || left < -3000);
+    return;
+  }
+  const total = dg.minutes * 60000;
+  $('dgTime').textContent = fmtTime(left);
+  $('dgRing').style.strokeDashoffset = String(RING_C * (1 - left / total));
+  document.title = '⏳ ' + fmtTime(left) + ' — THE SYSTEM';
+}
+
+function renderDungeon() {
+  const active = !!S.dungeon;
+  $('dgIdle').classList.toggle('hide', active);
+  $('dgActive').classList.toggle('show', active);
+  document.querySelectorAll('#dgChips .chip').forEach(c => c.classList.toggle('active', c.dataset.min === dgChoice));
+  $('dgCustomWrap').style.display = dgChoice === 'custom' ? 'block' : 'none';
+  $('dgStatWrap').style.gridColumn = dgChoice === 'custom' ? 'auto' : '1 / -1';
+  $('dgCleared').textContent = S.dungeonsCleared;
+  if (active) {
+    $('dgTarget').textContent = STAT_META[S.dungeon.stat].code + ' — ' + STAT_META[S.dungeon.stat].ar;
+    tickDungeonUI();
+  } else {
+    document.title = BASE_TITLE;
+  }
+}
+function tickDungeonUI() {
+  const dg = S.dungeon; if (!dg) return;
+  const left = Math.max(0, dg.endAt - Date.now());
+  $('dgTime').textContent = fmtTime(left);
+  $('dgRing').style.strokeDashoffset = String(RING_C * (1 - left / (dg.minutes * 60000)));
+}
+
+/* =========================================================
+   العرض (Render)
+   ========================================================= */
+function buildStatCards() {
+  const grid = $('statsGrid');
+  grid.innerHTML = '';
+  Object.keys(STAT_META).forEach(k => {
+    const m = STAT_META[k];
+    const c = document.createElement('div');
+    c.className = 'stat-card';
+    c.dataset.stat = k;
+    c.innerHTML =
+      '<div class="icon">' + m.icon + '</div>' +
+      '<div class="code">' + m.code + '</div>' +
+      '<div class="ar">' + m.ar + '</div>' +
+      '<div class="val" id="val_' + k + '">0</div>' +
+      '<div class="mini"><i id="bar_' + k + '"></i></div>';
+    grid.appendChild(c);
+  });
+}
+
+function makeQuestEl(q) {
+  const li = document.createElement('li');
+  li.className = 'quest' + (q.done ? ' done' : '') + (q.penalty ? ' penalty' : '');
+  li.dataset.id = q.id;
+
+  const chk = document.createElement('div');
+  chk.className = 'check';
+  chk.textContent = '✓';
+
+  const body = document.createElement('div');
+  body.className = 'qbody';
+  const nm = document.createElement('div');
+  nm.className = 'qname';
+  nm.textContent = q.name;
+  const meta = document.createElement('div');
+  meta.className = 'qmeta';
+  const t1 = document.createElement('span'); t1.className = 'tag xp'; t1.textContent = '+' + q.xp + ' XP';
+  const t3 = document.createElement('span'); t3.className = 'tag gold'; t3.textContent = '+' + goldOf(q.xp) + ' GOLD';
+  const t2 = document.createElement('span'); t2.className = 'tag ' + q.stat; t2.textContent = STAT_META[q.stat].code;
+  meta.append(t1, t3, t2);
+  body.append(nm, meta);
+
+  const edit = document.createElement('button');
+  edit.className = 'iconbtn edit'; edit.type = 'button'; edit.title = 'تعديل'; edit.textContent = '✏️';
+  edit.addEventListener('click', e => { e.stopPropagation(); SFX.click(); openEdit(q.id); });
+
+  const del = document.createElement('button');
+  del.className = 'iconbtn del'; del.type = 'button'; del.title = 'حذف'; del.textContent = '✕';
+  del.addEventListener('click', e => { e.stopPropagation(); SFX.click(); deleteQuest(q.id); });
+
+  li.append(chk, body, edit, del);
+  li.addEventListener('click', () => toggleQuest(q.id));
+  return li;
+}
+
+function fillList(listEl, quests, emptyText) {
+  listEl.innerHTML = '';
+  if (!quests.length) {
+    const e = document.createElement('li');
+    e.className = 'empty';
+    e.textContent = emptyText;
+    listEl.appendChild(e);
+    return;
+  }
+  quests.forEach(q => listEl.appendChild(makeQuestEl(q)));
+}
+
+function renderShop() {
+  const ul = $('shopList');
+  ul.innerHTML = '';
+  if (!S.shop.length) {
+    const e = document.createElement('li');
+    e.className = 'empty';
+    e.textContent = 'المتجر فارغ. أضف مكافأة واقعية تحفّزك!';
+    ul.appendChild(e);
+    return;
+  }
+  S.shop.forEach(it => {
+    const li = document.createElement('li');
+    li.className = 'shop-item';
+    const nm = document.createElement('div'); nm.className = 'sname'; nm.textContent = it.name;
+    const pr = document.createElement('div'); pr.className = 'price'; pr.textContent = '💰 ' + it.price;
+    const buy = document.createElement('button');
+    buy.type = 'button';
+    buy.className = 'btn gold small' + (S.gold < it.price ? ' locked' : '');
+    buy.textContent = 'شراء';
+    buy.addEventListener('click', () => buyItem(it.id));
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'iconbtn del'; del.title = 'حذف'; del.textContent = '✕';
+    del.addEventListener('click', () => { SFX.click(); deleteShopItem(it.id); });
+    li.append(nm, pr, buy, del);
+    ul.appendChild(li);
+  });
+}
+
+function render() {
+  const lvl = levelOf(S.totalXP);
+  const rk = rankOf(lvl);
+  const inLvl = S.totalXP - cum(lvl);
+  const need_ = need(lvl);
+  const pct = Math.min(100, Math.floor((inLvl / need_) * 100));
+
+  // header
+  if (document.activeElement !== $('playerName')) $('playerName').value = S.name;
+  $('levelNum').textContent = lvl;
+  $('rankLetter').textContent = rk.r;
+  document.documentElement.style.setProperty('--rank-color', rk.color);
+  $('xpText').textContent = inLvl + ' / ' + need_ + ' XP';
+  $('xpPct').textContent = pct + '%';
+  $('xpFill').style.width = pct + '%';
+  $('goldVal').textContent = S.gold;
+  $('shopGold').textContent = S.gold;
+  $('totalXP').textContent = S.totalXP;
+  $('doneCount').textContent = S.completedCount;
+  $('streak').textContent = S.streak;
+  $('todayLbl').textContent = todayStr();
+  $('soundBtn').textContent = S.sound ? '🔊 الصوت' : '🔇 الصوت';
+
+  // stats
+  const maxStat = Math.max(20, ...Object.values(S.stats));
+  Object.keys(STAT_META).forEach(k => {
+    $('val_' + k).textContent = S.stats[k];
+    $('bar_' + k).style.width = Math.min(100, (S.stats[k] / maxStat) * 100) + '%';
+  });
+
+  // quests
+  const dailies = S.quests.filter(q => q.type === 'daily');
+  const sides = S.quests.filter(q => q.type === 'side');
+  fillList($('dailyList'), dailies, 'لا توجد مهام يومية. أضف مهمة من النموذج بالأسفل.');
+  fillList($('sideList'), sides, 'لا توجد مهام جانبية حالياً.');
+
+  const done = dailies.filter(q => q.done).length;
+  const ratio = dailies.length ? done / dailies.length : 0;
+  $('dailyProgText').textContent = done + ' / ' + dailies.length;
+  const fill = $('dailyProgFill');
+  fill.style.width = Math.round(ratio * 100) + '%';
+  fill.style.background = (dailies.length && ratio < PASS_RATIO) ? 'var(--warn)' : 'var(--success)';
+  fill.style.boxShadow = '0 0 8px ' + ((dailies.length && ratio < PASS_RATIO) ? 'var(--warn)' : 'var(--success)');
+
+  // shop
+  renderShop();
+  $('dgCleared').textContent = S.dungeonsCleared;
+
+  // log
+  const ul = $('logList');
+  ul.innerHTML = '';
+  if (!S.log.length) {
+    const e = document.createElement('li');
+    e.className = 'empty'; e.textContent = 'لا توجد سجلات بعد. أنجز أول مهمة لك!';
+    ul.appendChild(e);
+  } else {
+    S.log.slice(0, 60).forEach(en => {
+      const li = document.createElement('li');
+      li.className = en.kind;
+      const tm = document.createElement('time');
+      tm.textContent = new Date(en.t).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const tx = document.createElement('span');
+      tx.textContent = en.text;
+      li.append(tm, tx);
+      ul.appendChild(li);
+    });
+  }
+}
+
+/* =========================================================
+   الأحداث
+   ========================================================= */
+function bind() {
+  // اسم اللاعب
+  const nameInput = $('playerName');
+  nameInput.addEventListener('input', () => {
+    S.name = nameInput.value.slice(0, 20);
+    save();
+  });
+  nameInput.addEventListener('blur', () => {
+    if (!nameInput.value.trim()) { S.name = 'اللاعب'; nameInput.value = S.name; }
+    else S.name = nameInput.value.trim();
+    save();
+  });
+  nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') nameInput.blur(); });
+
+  // إضافة مهمة
+  $('addForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('qName').value.trim();
+    let xp = parseInt($('qXp').value, 10);
+    if (!name) { toast('[تنبيه: أدخل اسم المهمة]', 'warn'); return; }
+    if (!isFinite(xp) || xp < 1) xp = 1;
+    if (xp > 500) xp = 500;
+    const q = {
+      id: uid(), name: name.slice(0, 60), xp,
+      stat: $('qStat').value, type: $('qType').value, done: false, statGain: 0, goldGain: 0
+    };
+    S.quests.push(q);
+    addLog('مهمة جديدة: ' + q.name + ' (' + q.xp + ' XP — ' + STAT_META[q.stat].code + ')', 'info');
+    toast('[النظام: تم تسجيل مهمة جديدة — ' + q.name + ']', 'info');
+    SFX.notify();
+    $('qName').value = '';
+    $('qName').focus();
+    render(); save();
+  });
+
+  // تعديل مهمة
+  $('editForm').addEventListener('submit', e => { e.preventDefault(); saveEdit(); });
+  $('editCancel').addEventListener('click', () => { SFX.click(); closeEdit(); });
+  $('editOverlay').addEventListener('click', e => { if (e.target === $('editOverlay')) closeEdit(); });
+
+  // يوم جديد يدوي
+  $('newDayBtn').addEventListener('click', () => { SFX.click(); newDayManual(); });
+
+  // المتجر
+  $('shopForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('sName').value.trim();
+    let price = parseInt($('sPrice').value, 10);
+    if (!name) { toast('[تنبيه: أدخل اسم المكافأة]', 'warn'); return; }
+    if (!isFinite(price) || price < 1) price = 1;
+    if (price > 100000) price = 100000;
+    S.shop.push({ id: uid(), name: name.slice(0, 40), price });
+    addLog('مكافأة جديدة في المتجر: ' + name + ' (' + price + ' GOLD)', 'gold');
+    toast('[النظام: أُضيفت مكافأة جديدة إلى المتجر]', 'gold', 2800);
+    SFX.notify();
+    $('sName').value = '';
+    $('sName').focus();
+    render(); save();
+  });
+
+  // الزنزانة
+  document.querySelectorAll('#dgChips .chip').forEach(c => {
+    c.addEventListener('click', () => {
+      SFX.click();
+      dgChoice = c.dataset.min;
+      renderDungeon();
+      if (dgChoice === 'custom') $('dgCustom').focus();
+    });
+  });
+  $('dgStart').addEventListener('click', () => startDungeon());
+  $('dgAbandon').addEventListener('click', () => { SFX.click(); abandonDungeon(); });
+
+  // الصوت
+  $('soundBtn').addEventListener('click', () => {
+    S.sound = !S.sound;
+    save(); render();
+    if (S.sound) SFX.notify();
+  });
+
+  // مسح السجل
+  $('clearLogBtn').addEventListener('click', async () => {
+    SFX.click();
+    if (!S.log.length) return;
+    if (await ask('مسح السجل', 'هل تريد مسح سجل الإنجازات بالكامل؟', 'مسح', 'danger')) {
+      S.log = []; render(); save();
+    }
+  });
+
+  // تصدير
+  $('exportBtn').addEventListener('click', () => {
+    SFX.click();
+    const payload = Object.assign({ _app: 'solo_system', _version: 2, _exportedAt: new Date().toISOString() }, S);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'system-backup-' + todayStr() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('[النظام: تم تصدير النسخة الاحتياطية]', 'success');
+    SFX.notify();
+  });
+
+  // استيراد (يقبل نسخ v1 و v2)
+  $('importBtn').addEventListener('click', () => { SFX.click(); $('importFile').click(); });
+  $('importFile').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data || typeof data !== 'object' || typeof data.totalXP !== 'number' || !Array.isArray(data.quests)) {
+          throw new Error('bad');
+        }
+        const imp = normalize(data);
+        const l = levelOf(imp.totalXP);
+        const ok = await ask('استيراد البيانات',
+          'سيتم استبدال بياناتك الحالية بالنسخة المستوردة:\n' + imp.name + ' — Level ' + l + ' — Rank ' + rankOf(l).r + ' — ' + imp.gold + ' GOLD\nهل تريد المتابعة؟',
+          'استيراد', 'warn');
+        if (!ok) return;
+        S = imp;
+        addLog('تم استيراد نسخة احتياطية', 'info');
+        render(); renderDungeon(); save();
+        toast('[النظام: تم استيراد البيانات بنجاح]', 'success');
+        SFX.complete();
+        checkNewDay();
+      } catch (err) {
+        toast('[خطأ: ملف النسخة الاحتياطية غير صالح]', 'danger', 4500);
+        SFX.alert();
+      }
+    };
+    reader.onerror = () => toast('[خطأ: تعذّرت قراءة الملف]', 'danger');
+    reader.readAsText(file);
+  });
+
+  // إعادة ضبط
+  $('resetBtn').addEventListener('click', async () => {
+    SFX.click();
+    const ok = await ask('إعادة ضبط النظام', 'سيتم حذف كل بياناتك (المستوى، الـ XP، الـ GOLD، الإحصائيات، المهام، المتجر، السجل) نهائياً.\nننصحك بتصدير نسخة احتياطية أولاً.\n\nهل أنت متأكد؟', 'نعم، احذف كل شيء', 'danger');
+    if (!ok) return;
+    const keepSound = S.sound;
+    S = defaultState();
+    S.sound = keepSound;
+    addLog('تمت إعادة ضبط النظام', 'warn');
+    render(); renderDungeon(); save();
+    toast('[النظام: تمت إعادة الضبط — ابدأ رحلتك من جديد]', 'warn');
+    SFX.alert();
+  });
+
+  // نافذة اللفل
+  $('luClose').addEventListener('click', () => { SFX.click(); closeLevelUp(); });
+  $('luOverlay').addEventListener('click', e => { if (e.target === $('luOverlay')) closeLevelUp(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLevelUp(); if ($('editOverlay').classList.contains('show')) closeEdit(); }
+  });
+
+  // تفعيل الصوت عند أول تفاعل (سياسة المتصفحات)
+  const unlock = () => { audio(); document.removeEventListener('pointerdown', unlock); };
+  document.addEventListener('pointerdown', unlock);
+
+  // صوت نقرة خفيفة على أزرار الإرسال
+  document.querySelectorAll('.btn[type="submit"]').forEach(b => b.addEventListener('click', () => SFX.click()));
+
+  // عند العودة للتبويب: تحقق من اليوم الجديد والزنزانة
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { checkNewDay(); tickDungeon(); render(); }
+  });
+}
+
+/* =========================================================
+   التشغيل
+   ========================================================= */
+buildStatCards();
+bind();
+
+// استئناف الاختيار الافتراضي لمؤقت الزنزانة
+if (S.dungeon && S.dungeon.minutes !== 25 && S.dungeon.minutes !== 50) {
+  dgChoice = 'custom'; $('dgCustom').value = S.dungeon.minutes;
+}
+$('dgStat').value = S.dungeon ? S.dungeon.stat : 'int';
+
+// 1) تصفير يوم جديد تلقائياً عند الفتح
+checkNewDay();
+render();
+renderDungeon();
+
+// شريط الـ XP يبدأ من الصفر ليتحرك عند التحميل
+(function introAnim() {
+  const f = $('xpFill');
+  const w = f.style.width;
+  f.style.transition = 'none'; f.style.width = '0%';
+  void f.offsetWidth;
+  f.style.transition = ''; f.style.width = w;
+})();
+
+if (!S.log.length) {
+  addLog('تم تفعيل النظام — مرحباً أيها اللاعب', 'info');
+  save(); render();
+}
+setTimeout(() => toast('[النظام: مرحباً ' + S.name + ' — أنت الآن في المستوى ' + levelOf(S.totalXP) + ']', 'info'), 400);
+
+// حلقات التحديث: مؤقت الزنزانة + مراقبة منتصف الليل
+tickDungeon();
+setInterval(tickDungeon, 250);
+setInterval(checkNewDay, 15000);
+
+})();
+</script>
+</body>
+</html>
